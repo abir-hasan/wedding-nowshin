@@ -1,4 +1,4 @@
-// The five extra themes of the wedding site. The original theme lives in index.html, and works without this file.
+// The seven extra themes of the wedding site. The original theme lives in index.html, and works without this file.
 // Drawings come from the ten-look preview page; couples.js draws the bride and groom.
 {
 const $=i=>document.getElementById(i), root=document.documentElement;
@@ -165,6 +165,128 @@ const couple=(el,which)=>{const id=look.id,q=FIT[id],my=turn,C={...(which?COUPLE
   el.insertAdjacentHTML('beforeend',Object.entries(o).map(([k,d])=>`<path fill="${k}" d="${d.join('')}"/>`).join(''))}).catch(()=>{el.innerHTML=DRAW[id](s)})};
 const DARK=k=>{const[r,g,b]=rgb(k);return r+g+b<260?k:'#2a1518'};
 
+// ---- Leo the cat at home, and the wedding house covered in lights ----
+const LEOALT=['মেহেদির নকশা আঁকা লিওর থাবা','হলুদের বাটির পেছনে বিড়াল লিও'];
+THEMES.push(
+ {id:'leo',name:'লিওর বাড়ি',font:'Baloo Da 2',w:700,st:100,alt:LEOALT,
+  p:{g:'#cbe6d2',ink:'#3b1a0d',hi:'#b83c0c',p:'#8fcfc4',s1:'#b9d9c2',s2:'#8a4a20',s3:'#6b3513',a:'#e8622a',b:'#2f7d5b',c:'#ffc23d',d:'#3c8f55',s:'#f0a860',k:'#5a2a10',nav:'#8a4a20',navi:'#ffffff',cb:'#fff8ea',ci:'#4a210c',e:[['#256045','#ffffff'],['#ffc23d','#3b1a0d'],['#b0222f','#ffffff'],['#3d2352','#ffffff']]}},
+ {id:'tower',name:'আলোর বাড়ি',font:'Anek Bangla',w:800,st:75,
+  p:{g:'#0b1230',sky:'linear-gradient(#070b20,#15224f)',ink:'#ffffff',hi:'#7dffc4',p:'#4668ea',s1:'#131d45',s2:'#0e1636',s3:'#22306b',a:'#ff5c7a',b:'#3f6fff',c:'#ffd56b',d:'#12a877',s:'#f2ba92',k:'#070b20',nav:'#12a877',navi:'#04120d',cb:'#eef3ff',ci:'#0b1230',e:[['#0a6b4d','#ffffff'],['#ffd05c','#0b1230'],['#a3153a','#ffffff'],['#1b2a78','#ffffff']]}}
+);
+
+// ----- Leo: pale ginger, cream chin and chest, amber eyes, fluffy tail -----
+const FUR='#efa55c',FUR2='#dc8740',FUR3='#c46c2a',CREAM='#fff0da',PINK='#f0a59c',DK='#3a1a10';
+const q_=(c,d,x='')=>`<path fill="${c}" d="${d}"${x?' '+x:''}/>`,ln_=(c,w,d,x='')=>`<path fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" d="${d}"${x?' '+x:''}/>`,ov=(c,x,y,rx,ry=rx,x2='')=>`<ellipse cx="${n1(x)}" cy="${n1(y)}" rx="${rx}" ry="${ry}" fill="${c}"${x2?' '+x2:''}/>`;
+const at_=(x,y,s,b,r=0,m=1)=>`<g transform="translate(${n1(x)} ${n1(y)}) rotate(${r}) scale(${s*m} ${s})">${b}</g>`,both=f=>f(1)+f(-1),flip=b=>b+`<g transform="scale(-1 1)">${b}</g>`;
+const mari=(x,y,r,c=0)=>{const[a,b,d]=[['#f5760a','#ff9f3a','#d95c00'],['#ffc21f','#ffe07a','#e89a00'],['#fff6e0','#ffffff','#f3dba8']][c%3];return `<g transform="translate(${n1(x)} ${n1(y)}) scale(${n1(r*5)/100})">${ring(10,t=>`<circle cy="-14" r="6.500" fill="${a}" transform="rotate(${t})"/>`)}<circle r="14" fill="${d}"/>${ring(8,t=>`<circle cy="-8" r="5.500" fill="${a}" transform="rotate(${t+20})"/>`)}${ring(5,t=>`<circle cy="-3.500" r="4" fill="${b}" transform="rotate(${t})"/>`)}</g>`};
+// haldi = turmeric dabs on the forehead and cheeks
+const leoHead=(haldi=0)=>flip(q_(FUR2,'M12-44L46-84C51-89 57-86 58-79L64-14Z')+q_(PINK,'M26-46L48-72C51-74 53-73 53-69L56-28Z')+q_(CREAM,'M27-46C36-44 42-36 44-28L30-36Z'))
+ +q_(FUR,'M0-54C32-54 56-38 60-10C64-4 70 2 76 4L67 12L76 22L64 26L68 37L54 38C42 54 20 60 0 60C-20 60-42 54-54 38L-68 37L-64 26L-76 22L-67 12L-76 4C-70 2-64-4-60-10C-56-38-32-54 0-54Z')
+ +flip(q_(CREAM,'M0 18C10 4 34 10 36 26C38 44 18 58 0 58Z')+q_('#f7c48c','M14-18C22-24 38-22 42-12C36-16 24-16 14-18Z')+ln_(FUR3,5,'M13-49L10-32M27-44L21-30')+ln_(FUR3,4.5,'M66 13L52 13M62 26L50 23'))+ln_(FUR3,5,'M0-52V-26')
+ +q_('#fbdcb4','M-7-14C-4-20 4-20 7-14L9 12L-9 12Z')
+ +flip(ov(DK,27,-1,14,14.5)+ov('#eda02c',27,-1,11.5,12)+ov(DK,26,-1,5.2,9.5)+ov('#fff',30,-6,3.2))
+ +q_('#d9707a','M-8 13C-4 10 4 10 8 13C7 19 3 22 0 22C-3 22-7 19-8 13Z')+ln_('#8a3a2c',2.6,'M0 22V27C-2 34-12 34-15 28M0 27C2 34 12 34 15 28')
+ +flip(ln_('#fffaf0',1.8,'M38 24C54 18 72 18 90 20M38 29C54 28 72 32 88 38M37 34C50 38 62 44 74 54')+['M22 24','M27 30','M20 32'].map(d=>ln_('#d9a878',2.6,d+'h.1')).join(''))
+ +(haldi?q_('#ffcc1f','M-12-40C-4-46 8-44 12-38C10-30-10-30-12-40Z')+flip(q_('#ffcc1f','M40 14C50 10 58 14 57 22C52 30 40 26 40 14Z')):'');
+const paw=(x,y,s=1)=>at_(x,y,s,ov('#e9c79c',0,2,25,14)+ov(CREAM,0,0,25,14)+ln_('#d9a878',2.4,'M-8-3V8M8-3V8'));
+// Lying down, paws in front, like on the cabinet at home. Ground is y=0
+const leoLoaf=()=>q_(FUR,'M-158 0C-190-34-182-112-112-142C-58-164 12-154 52-112C84-80 96-30 92 0Z')+q_('#f6bd7f','M-20 0C-24-40 10-70 60-70L92-30L92 0Z')
+ +ln_(FUR2,8,'M-104-138C-112-116-112-104-106-90M-72-150C-80-126-80-112-74-98M-38-153C-46-130-46-116-40-104','opacity=".75"')+ln_(FUR2,5,'M-60-18C-62-54-40-78-10-82','opacity=".8"')
+ +q_(FUR3,'M-150-66L-172-58L-176-44L-194-40L-190-26L-206-16L-194-6L-196 6L-172 3L-150 9L-128 3L-104 8L-84 1L-62-2C-46-14-56-34-82-36C-116-34-136-46-150-66Z')+q_(FUR2,'M-150-50C-176-36-184-14-168-6C-130 4-90 0-68-12C-66-26-84-28-98-28C-124-28-140-36-150-50Z')
+ +q_(CREAM,'M6-70L20-22L32-34L40-8L56-24L68-6L78-26L92-16L100-66Z')+paw(96,-11,1.05)+paw(56,-10,1.05)+at_(54,-104,1.02,leoHead());
+// Sitting, front view. wear = drawn over the chest
+const leoSit=({wear=''}={})=>q_(FUR3,'M52-8C100 10 160-6 166-60L180-68L172-84L180-100L164-106L158-122L146-110L134-112C146-84 140-52 112-44C92-38 74-44 60-52Z')+q_(FUR2,'M58-14C104 0 146-14 152-62C154-78 152-92 148-104C150-74 142-46 112-38C92-32 74-36 60-42Z')
+ +q_(FUR,'M-74-2C-104-50-74-136-40-172L40-172C74-136 104-50 74-2C40 4-40 4-74-2Z')+flip(ov(FUR,58,-36,35,38)+ln_(FUR2,5,'M36-62C50-76 74-74 86-56M88-96L70-90M80-116L64-108'))
+ +ln_('#f6bd7f',36,'M22-96V-14')+ln_('#f6bd7f',36,'M-22-96V-14')+ln_(FUR2,2.6,'M2-84V-8')+paw(26,-9)+paw(-26,-9)
+ +q_(CREAM,'M-52-168L-46-138L-34-142L-32-110L-20-120L-14-88L0-104L14-88L20-120L32-110L34-142L46-138L52-168Z')+wear
+ +at_(0,-206,1,leoHead());
+const chain=(w,d,r,n,cs=[0,1])=>Array.from({length:n+1},(_,i)=>{const t=Math.PI*i/n;return mari(-w*Math.cos(t),d*Math.sin(t),r,cs[i%cs.length])}).join('');
+const leoMala=at_(0,-160,1,chain(46,78,10.5,14));
+const leoSmall=()=>leoSit({wear:leoMala});
+// Leo's version of the Mehendi and Holud drawings
+const HENNA='#8c1c2c';
+const leoPaw=()=>{const L=[leaf(-104,150,-34,80),leaf(-104,150,24,64),leaf(104,150,34,80),leaf(104,150,-24,64)];return flat(L)+q_(FUR,'M-56 190C-50 120-58 70-80 40L80 40C58 70 50 120 56 190Z')+ln_(FUR2,8,'M-52 122L-34 128M-54 98L-36 104M52 122L34 128M54 98L36 104')
+ +[[-74,-52,30,38],[-28,-94,31,40],[28,-94,31,40],[74,-52,30,38]].map(q=>ov(CREAM,...q)).join('')+ov(CREAM,0,8,92,78)
+ +[[-76,-58],[-29,-102],[29,-102],[76,-58]].map(([x,y])=>ov(PINK,x,y,16,20)+F(ring(6,a=>pet(x,y,a,2,12,3.4)),'k',`style="fill:${HENNA}"`)).join('')
+ +q_(PINK,'M0-32C30-32 34-6 52 10C70 32 44 58 22 48C8 42-8 42-22 48C-44 58-70 32-52 10C-34-6-30-32 0-32Z')+q_(HENNA,ring(8,a=>pet(0,12,a,8,30,7))+E(0,12,6))+ring(16,a=>`<circle cx="0" cy="-26" r="2.600" fill="${HENNA}" transform="translate(0 12) rotate(${a})"/>`)
+ +ln_(HENNA,4,'M-52 104C-30 112 30 112 52 104M-52 118C-30 126 30 126 52 118')+Array.from({length:7},(_,i)=>ov(HENNA,-39+i*13,134-Math.abs(i-3)*1.2,3.4)).join('')+mari(-106,150,34)+mari(106,150,34,1)};
+const leoBowl=()=>at_(0,-52,1.32,leoHead(1))+both(m=>at_(m*98,2,1.25,ov(CREAM,0,0,25,17)+ln_('#d9a878',2.4,'M-8-3V10M8-3V10')))+at_(0,60,.86,flat([['b','M-136 6C-130 92-74 136 0 136C74 136 130 92 136 6Z'],['a','M-125 48C-70 86 70 86 125 48C120 66 112 80 102 90C60 112-60 112-102 90C-112 80-120 66-125 48Z'],['b',E(0,4,140,34)]])+q_('#f2a900',E(0,4,122,24))+q_('#ffcc1f','M-112 4C-90-28-40-26 0-34C40-26 90-28 112 4C80 24-80 24-112 4Z'))+mari(-128,150,38)+mari(128,150,38)+mari(-84,164,28,1)+mari(84,164,28,1);
+const leoArt=L=>L===ART[0]?leoPaw():L===ART[1]?leoBowl():null;
+const inLeo=(id,L,s,cl,dy=0)=>`<clipPath id="lc-${id}"><path d="${cl}"/></clipPath><g clip-path="url(#lc-${id})">${typeof L=='string'?L+at_(-108,176,.5,leoSmall()):`<g transform="translate(0 ${dy}) scale(${s})">${leoArt(L)}</g>`}</g>`;
+Object.assign(DRAW,{
+ leo:L=>{const o=R(-172,-172,344,344);return F(R(-186,-186,372,372),'s2')+F(R(-178,-178,356,356),'s3')+F(o,'p')+inLeo('leo',L,.84,o,8)+both(m=>at_(m*172,-172,1,mari(0,0,26)+mari(-m*30,-4,20,1)+mari(m*2,32,20,1)))}
+});
+const swag=(x0,x1,y,d,r,n)=>Array.from({length:n+1},(_,i)=>{const t=i/n;return mari(x0+(x1-x0)*t,y+4*t*(1-t)*d,r,i%2)}).join('');
+Object.assign(HERO,{
+ leo(W){const X=W/2+20;let s=`<path d="M${-X}-56H${X}V4H${-X}Z" fill="var(--s1)"/><path d="M${-X}-62H${X}V-54H${-X}Z" fill="#fff" opacity=".6"/>`;
+  // Garlands on the wall
+  const n=Math.ceil(W/2/260)+1;for(let i=-n;i<n;i++)s+=swag(i*260,i*260+260,-444,58,13,15);for(let i=-n;i<=n;i++)s+=[0,1,2,3].map(q=>mari(i*260,-432+q*20,q==3?16:12,q==3?2:q%2)).join('');
+  // Bamboo plant
+  const bamboo=x=>{let t=ln_('#7a4a26',9,`M${x-10}-70C${x-14}-160 ${x-6}-230 ${x-24}-320M${x+10}-70C${x+14}-150 ${x+6}-240 ${x+28}-300`);for(let i=0;i<64;i++){const y=-128-i*3.3,m=i%2?1:-1,a=m*(28+mod(i*41,74)),q=x+m*(4+mod(i*7,22));t+=q_(['#2c6b41','#3c8f55','#24573a'][i%3],pet(q,y,a,0,58+mod(i*17,34),8))}return t+q_('#c2602a',`M${x-46}-96H${x+46}L${x+36}-8H${x-36}Z`)+q_('#9c471a',`M${x-52}-104H${x+52}V-84H${x-52}Z`)};
+  // Window with a curtain, table with flower cloth, gifts
+  const win=x=>q_('#8a4a20',R(x-86,-350,172,210))+q_('#8fd0e6',R(x-74,-338,148,186))+q_('#ffe9a8',E(x+30,-290,20))+ln_('#8a4a20',8,`M${x}-340V-150M${x-76}-245H${x+76}`)+q_('#e8622a',`M${x-104}-364H${x-30}C${x-36}-290 ${x-66}-250 ${x-100}-236C${x-88}-200 ${x-92}-160 ${x-96}-128H${x-116}Z`)+q_('#e8622a',`M${x+104}-364H${x+30}C${x+36}-290 ${x+66}-250 ${x+100}-236C${x+88}-200 ${x+92}-160 ${x+96}-128H${x+116}Z`)+q_('#6b3513',R(x-124,-374,248,12));
+  const table=x=>q_('#f7f4ec',`M${x-104}-128C${x-60}-140 ${x+60}-140 ${x+104}-128L${x+122}-22C${x+96}-10 ${x+84}-26 ${x+60}-14C${x+34}-6 ${x+20}-22 ${x}-12C${x-20}-4 ${x-36}-22 ${x-60}-14C${x-84}-6 ${x-98}-24 ${x-122}-20Z`)+[[-70,-92],[0,-78],[66,-96],[-38,-44],[40,-44],[96,-50],[-96,-44]].map(([a,b],i)=>q_('#3559a8',ring(6,t=>pet(x+a,b,t+i*9,2,20,6)))+ov('#f7f4ec',x+a,b,4)).join('')+ov('#c98410',x,-136,62,13)+ov('#f7bd2f',x,-140,62,12)+[[-34,-150],[-12,-152],[12,-152],[34,-150],[-22,-166],[0,-169],[22,-166],[0,-184]].map(([a,b],i)=>ov(i%2?'#fff0da':'#f5913a',x+a,b,12.5)).join('');
+  const gift=(x,y,w,h,a,b)=>q_(a,R(x-w/2,y-h,w,h))+q_(b,R(x-w*.09,y-h,w*.18,h)+R(x-w/2-4,y-h,w+8,h*.2))+q_(b,pet(x,y-h,-58,0,34,11)+pet(x,y-h,58,0,34,11));
+  for(let x=368,i=0;x<X+120;x+=250,i++){for(const m of[-1,1]){const k=(i+(m>0?1:0))%2;s+=k?table(m*x):i%4<2?bamboo(m*x):win(m*x)}}
+  s+=gift(-476,-8,84,58,'#b0222f','#ffc23d')+gift(-470,-66,56,38,'#2f7d5b','#fff0da');
+  // Cabinet with its arched doors
+  const C1='#a8622c',C2='#8a4a20',C3='#6b3513';
+  s+=q_(C2,R(-230,-132,460,128))+both(m=>{const D=(x)=>q_(C1,R(m*x-52,-116,104,106))+q_('#dcefe2',`M${m*x-40}-18V-74C${m*x-40}-112 ${m*x+40}-112 ${m*x+40}-74V-18Z`)+ln_(C1,9,`M${m*x-22}-18V-66C${m*x-22}-94 ${m*x+22}-94 ${m*x+22}-66V-18M${m*x-40}-46H${m*x-22}M${m*x+22}-46H${m*x+40}M${m*x}-104V-88`);return D(58)+D(168)+ov('#f7bd2f',m*8,-62,4)})+q_(C3,R(-244,-136,488,8))+q_(C1,R(-250,-150,500,16))+q_('#c47c40',R(-250,-150,500,4));
+  // Little tree in a pot
+  s+=at_(172,-150,.8,ln_('#4a2a18',9,'M0-40C-14-66 16-84 4-124M4-84C20-92 30-92 40-96M0-70C-14-80-26-80-34-84')+[[2,-138,42,22],[46,-104,34,18],[-40,-92,32,17]].map(([x,y,w,h])=>q_('#2f7d3f',E(x,y,w,h))+q_('#4fa850',ring(9,a=>{const t=a*Math.PI/180;return pet(x+Math.cos(t)*w*.5,y+Math.sin(t)*h*.4,a+90,0,24,6)}))).join('')+q_('#2a1c1a','M-32-42H32L25 0H-25Z')+ln_('#4a3835',2,'M-18-36L-15-4M-6-36V-4M6-36V-4M18-36L15-4'));
+  return s+at_(-40,-150,1,leoLoaf())}
+});
+// The cat's paw print, for the strip over each event
+const PRINT=(x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="${c}"><path d="M0-3C5-3 6 1 8 4C10 9 5 10 0 8C-5 10-10 9-8 4C-6 1-5-3 0-3Z"/><ellipse cx="-9" cy="-4" rx="2.800" ry="3.800"/><ellipse cx="-3.500" cy="-9" rx="2.800" ry="3.800"/><ellipse cx="3.500" cy="-9" rx="2.800" ry="3.800"/><ellipse cx="9" cy="-4" rx="2.800" ry="3.800"/></g>`;
+const dots=(p,cs,w)=>[w,24,`<rect width="${w}" height="24" fill="${p.k}"/>`+cs.map((c,i)=>{const x=(i+.5)*w/cs.length;return `<circle cx="${x}" cy="12" r="8" fill="${c}" opacity=".28"/><circle cx="${x}" cy="12" r="4" fill="${c}"/>`}).join('')];
+Object.assign(EDGE,{
+ leo:p=>[72,24,`<rect width="72" height="24" fill="${p.s2}"/>${PRINT(18,13,.8,'#fff3dc')}${PRINT(54,13,.8,p.c)}`],
+ tower:p=>dots(p,['#9db8ff','#7dffc4','#ffd56b'],84)
+});
+
+// ----- Wedding lights. Bulbs are collected by color and by turn, so only a few shapes are animated -----
+const Bulbs=(turns=6)=>{const o={};return{add(c,t,x,y,r=2.6){(o[c+'|'+mod(t,turns)+'|'+r]??=[]).push(`M${n1(x)} ${n1(y)}h.1`)},
+ draw:kind=>Object.entries(o).map(([k,d])=>{const[c,t,r]=k.split('|');d=d.join('');return `<g class="${kind}" style="--t:${n1(t/turns)}" fill="none" stroke-linecap="round" stroke="${c}"><path d="${d}" stroke-width="${n1(r*5.2)}" opacity=".2"/><path d="${d}" stroke-width="${n1(r*2)}"/></g>`}).join('')}};
+const BLU='#b9c8ff',GRN='#66ffba',GLD='#ffd98a';
+Object.assign(HERO,{
+ // The building in the photo: a corner seen from the street, blue and white on one side, green and gold on the other
+ tower(W){const X=W/2+30,B=Bulbs(8);let s='';
+  for(let i=0;i<40;i++)s+=ov('#fff',(mod(i*379,997)/997-.5)*W,-470+mod(i*211,331)/331*200,i%4?1:1.6,i%4?1:1.6,'opacity=".6"');
+  // Neighbours
+  const nb=(x,w,h,i)=>{let t=F(R(x-w/2,-h,w,h),i%2?'s1':'s2'),a='',b='';for(let y=-h+22,j=0;y<-50;y+=34,j++)for(let q=0;q<4;q++){const r=R(x-w/2+14+q*(w-20)/4,y,(w-20)/4-10,17);if(mod(q*7+j*5+i*3,9)<2)b+=r;else a+=r}t+=F(a,'s3','opacity=".45"')+F(b,'c','opacity=".75"');
+   for(const e of[-1,1])for(let y=-h+6,j=0;y<-34;y+=11,j++)B.add(i%3==0?GLD:i%3==1?BLU:GRN,(-j>>1)+i,x+e*(w/2-6),y,2.1);return t};
+  for(let x=282,i=0;x<X+90;x+=138,i++)s+=nb(-x,120,[250,330,210,290,240,320][i%6],i)+nb(x,120,[300,220,320,250,280,230][i%6],i+1);
+  // Corner of the building, drawn in perspective
+  const H=412,P=(m,u,v)=>{const z=1+.95*u;return[m*400*u/z,-34-v/z]},Q=(m,u0,u1,v0,v1)=>`M${[[u0,v0],[u1,v0],[u1,v1],[u0,v1]].map(q=>P(m,...q).map(n1).join(' ')).join('L')}Z`;
+  s+=`<linearGradient id="tl"><stop stop-color="#2743b8"/><stop offset=".3" stop-color="#3653cf"/><stop offset=".72" stop-color="#8d9be6"/><stop offset="1" stop-color="#17805f"/></linearGradient><linearGradient id="tr"><stop stop-color="#0f8f66"/><stop offset=".5" stop-color="#1c5f5b"/><stop offset="1" stop-color="#8a6f3c"/></linearGradient><linearGradient id="td" x2="0" y2="1"><stop stop-color="#0b1230" stop-opacity="0"/><stop offset="1" stop-color="#0b1230" stop-opacity=".5"/></linearGradient>`;
+  s+=q_('url(#tl)',Q(-1,0,1,0,H))+q_('url(#tr)',Q(1,0,1,0,H));
+  let win='',lit='',slab='',rail='';const fl=8,fh=H/fl;
+  for(let f=0;f<fl;f++){const v=f*fh;slab+=Q(-1,0,1,v+fh-5,v+fh)+Q(1,0,1,v+fh-7,v+fh);
+   for(const[u0,u1]of[[.1,.24],[.36,.5],[.64,.8]]){const d=Q(-1,u0,u1,v+13,v+40);mod(f*5+u0*50,7)<2?lit+=d:win+=d}
+   for(const[u0,u1]of[[.08,.44],[.56,.94]]){const d=Q(1,u0,u1,v+7,v+43);mod(f*3+u0*30,7)<2.5?lit+=d:win+=d;for(let r=0;r<4;r++){const a=P(1,u0-.02,v+8+r*5),b=P(1,u1+.02,v+8+r*5);rail+=`M${n1(a[0])} ${n1(a[1])}L${n1(b[0])} ${n1(b[1])}`}}}
+  s+=q_('#0c1538',win)+q_('#ffcf7a',lit)+q_('#dfe6ff',slab,'opacity=".32"')+ln_('#cfe9dd',1.6,rail,'opacity=".7"');
+  const z0=P(0,0,H)[1];s+=q_('url(#td)',Q(-1,0,1,0,H)+Q(1,0,1,0,H))+ln_('#bfffe4',2.5,`M0-34V${z0}`,'opacity=".5"');
+  // Hanging strings of light
+  const string=(m,u,c,n,len=1)=>{for(let i=0;i<n*len;i++){const[x,y]=P(m,u,H-3-i*(H-8)/n);B.add(c,(-i>>1)+Math.round(u*9),x+Math.sin(i*1.7)*1.3,y,u<.3?3.2:u<.7?2.6:2.1)}};
+  [.97,.9,.58,.53,.31,.27].forEach((u,i)=>string(-1,u,BLU,34,i%2?.86:1));[.05,.015].forEach((u,i)=>string(-1,u,GRN,36,i?1:.8));
+  [.03,.06,.24,.48].forEach((u,i)=>string(1,u,GRN,36,[1,.9,.7,.86][i]));[.52,.66,.78,.88,.97].forEach((u,i)=>string(1,u,GLD,32,i%2?.8:1));
+  // The walls glow in step with the strings: blue, then green, then gold
+  s+=[['#7f9bff',Q(-1,.2,1,0,H),0],['#3dffb0',Q(-1,0,.2,0,H)+Q(1,0,.42,0,H),.33],['#ffcf6a',Q(1,.42,1,0,H),.66]].map(([c,d,t])=>`<path class="wash" style="--t:${t}" fill="${c}" d="${d}"/>`).join('');
+  // Lit entrance, street, wires and leaves
+  s+=B.draw('glow');
+  s+=q_('#070b20',`M${-X}-40H${X}V6H${-X}Z`)+q_('#1b8a66',E(70,-18,170,14),'opacity=".28"')+q_('#4a63d8',E(-90,-18,170,14),'opacity=".28"');
+  s+=ln_('#04061a',2.4,`M${-X}-352C-300-300-60-214 ${X}-268M${-X}-338C-300-280-60-190 ${X}-254M${-X}-300C-240-260-40-160 ${X}-228`,'opacity=".85"');
+  let lv=ln_('#0a1f1a',5,`M${X}-40C300-50 200-84 96-70M${X}-96C330-100 250-132 160-118`);for(let i=0;i<34;i++){const t=i/34,x=104+t*(Math.min(X,520)-104),y=-70+Math.sin(t*7)*12-(i%2?0:t*38);lv+=q_(i%4==0?'#14614a':'#0c3a30',pet(x,y,mod(i*83,240)-120,0,24,9))}
+  return s+lv+both(m=>m>0?'':`<g transform="translate(-122 -8) scale(-1 1)">${rick(0,.72)}</g>`)}
+});
+// Frames for the event drawings, each with its own lights
+const inLight=(L,s,y)=>`<g transform="translate(0 ${y}) scale(${s})">${typeof L=='string'?'':paint(L,7)}</g>`;
+Object.assign(DRAW,{
+ tower:L=>{const B=Bulbs(8),o=R(-150,-172,300,332);for(const[x,c,n]of[[-176,BLU,24],[-161,BLU,20],[161,GRN,24],[176,GLD,20]])for(let i=0;i<n;i++)B.add(c,(-i>>1)+(x>0?3:0),x+Math.sin(i*1.7)*1.5,-178+i*15,4);
+  const A=Bulbs(8);for(let i=0;i<20;i++)A.add([BLU,GRN,GLD][i%3],i,-143+i*15,-164+4*(i/19)*(1-i/19)*24,3.4);return F(R(-188,-188,376,376),'k')+F(o,'p')+A.draw('glow')+`<clipPath id="ltc"><path d="${o}"/></clipPath><g clip-path="url(#ltc)">${typeof L=='string'?L:inLight(L,.78,8)}</g>`+B.draw('glow')+F(R(-188,160,376,10)+R(-188,180,376,8),'s3')}
+});
+Object.assign(FIT,{leo:{s:[1.1,1.22],y:[24,22]},tower:{s:[1.12,1.3],y:[18,8],w:3}});
+
 // ---- Switching themes ----
 let look=null,pal=null;
 const VARS=['g','g2','s1','s2','s3','ink','hi','p','a','b','c','d','s','k','nav','navi','cb','ci'];
@@ -179,7 +301,7 @@ const apply=id=>{look=THEMES.find(t=>t.id==id)||null;pal=look&&look.p;turn++;
  }else{delete root.dataset.look;root.removeAttribute('style')}
  events.forEach(({e,v,box,svg,alt},q)=>{v.removeAttribute('style');
   if(!look){e.style.background=e.style.color='';v.setAttribute('viewBox',box);v.setAttribute('aria-label',alt);v.innerHTML=svg;return}
-  e.style.backgroundColor=pal.e[q][0];e.style.color=pal.e[q][1];v.setAttribute('viewBox','-190 -190 380 380');v.setAttribute('aria-label',ALT[q]||alt);
+  e.style.backgroundColor=pal.e[q][0];e.style.color=pal.e[q][1];v.setAttribute('viewBox','-190 -190 380 380');v.setAttribute('aria-label',(look.alt||ALT)[q]||alt);
   if(q>1)couple(v,q-2);else v.innerHTML=DRAW[look.id](ART[q])});
  for(const b of $('choices').children)b.setAttribute('aria-pressed',b.dataset.t==(look?look.id:'original'));
  hero()};
