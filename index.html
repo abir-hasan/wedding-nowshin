@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8">
+<title>আমাদের বিয়ের আয়োজন</title>
+<meta name="claude:search" content="২০২৭ সালের জানুয়ারিতে একটি বাংলাদেশি মুসলিম বিয়ের ওয়েবসাইট, পুরোটাই বাংলায়। মেহেদি, গায়ে হলুদ, বিয়ে ও বৌভাত, এই চারটি অনুষ্ঠানের দিনক্ষণ আলাদা রঙে ও ছবিতে সাজানো। পর্দার নিচে বিয়ের ক্ষণগণনা চলে। লাল, গাঁদা ও সবুজ রঙে আলপনা আর ফুলের মালা। নিচ থেকে ছয়টি থিমের যেকোনোটি বেছে নেওয়া যায়। বিয়ের আমন্ত্রণপত্র, অনুষ্ঠানসূচি।">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alkatra:wght@700&family=Anek+Bangla:wdth,wght@75,800&family=Galada&family=Noto+Serif+Bengali:wght@600&family=Tiro+Bangla&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--red:#a5102b;--deep:#6d0720;--gold:#ffbf1f;--milk:#fff6e6;--leaf:#1f5a37;--night:#34123f;--bar:76px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--deep);color:var(--milk);font:17px/1.55 "Noto Sans Bengali",system-ui,sans-serif;overflow-x:clip;padding-bottom:var(--bar)}
+h1,h2{font-family:Galada,"Noto Sans Bengali",cursive;font-weight:400;line-height:1.3;margin:0;text-wrap:balance}
+p{margin:0}svg{display:block}a{color:inherit}
+a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+.hero{position:relative;background:var(--red);min-height:calc(100svh - var(--bar));display:flex;flex-direction:column;align-items:center;overflow:hidden;text-align:center}
+#garland{position:absolute;inset:0 0 auto;width:100%;height:340px}
+.say{position:relative;padding:clamp(150px,23vh,210px) 76px 24px;max-width:860px}
+.say p{font-size:19px;text-wrap:balance}
+h1{font-size:clamp(38px,7vw,68px);margin:6px 0 12px}
+h1 span{display:block}h1 .and{font-size:.6em;color:var(--gold);line-height:1.2}
+#alpona{position:relative;width:min(1000px,150vw);flex:1 0 270px;margin-top:auto}
+
+nav{background:var(--gold);color:#4a0a14;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+nav a{text-decoration:none;text-align:center;padding:14px 4px;font-weight:600;font-size:15px;line-height:1.25}
+nav a:hover{background:#ffd152}
+nav b{display:block;font:600 32px/1.35 "Noto Sans Bengali",sans-serif}
+
+.event{padding:clamp(44px,7vw,88px) max(5vw,20px)}
+.event>div{max-width:1080px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,6vw,80px);align-items:center}
+.event svg{width:100%;max-width:440px;height:auto;margin:auto}
+.event:nth-of-type(odd) svg{order:-1}
+h2{font-size:clamp(38px,6vw,52px)}
+.when{font-size:21px;font-weight:600;margin:10px 0 14px;line-height:1.35}
+.where{margin-top:16px;padding-top:14px;border-top:2px dotted currentColor;font-weight:500}
+#mehendi{background:var(--leaf)}
+#holud{background:var(--gold);color:#4a0a14}
+#wedding{background:var(--red)}
+#reception{background:var(--night)}
+footer{padding:36px 20px;text-align:center}footer p{max-width:60ch;margin:auto;font-size:20px;font-weight:500;text-wrap:balance}
+
+#count{position:fixed;z-index:9;inset:auto 0 0;height:var(--bar);background:var(--milk);color:#4a0a14;box-shadow:0 -4px 18px #3a031066;display:flex;align-items:center;justify-content:center;gap:clamp(12px,4vw,44px);padding:0 14px}
+#count p{font-weight:600;line-height:1.25;font-size:16px}
+#count p span{display:block;font-weight:500;font-size:15px}
+#clock{display:flex;flex:none;gap:clamp(8px,2.4vw,24px)}
+#clock div{text-align:center;min-width:48px;font-size:13px;line-height:1.2}
+#clock b{display:block;font-size:32px;font-weight:700;line-height:1.2;color:var(--red);font-variant-numeric:tabular-nums}
+#count i{font-style:normal;white-space:nowrap}
+[hidden]{display:none!important}
+
+/* Theme picker */
+#openThemes{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;padding:0 12px;border:0;background:none;color:inherit;font:500 16px/1.4 "Noto Sans Bengali",system-ui,sans-serif;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;cursor:pointer}
+#openThemes:hover{text-decoration-thickness:2px}
+#openThemes:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+#themes{position:fixed;inset:auto 0 0;width:100%;max-width:680px;max-height:90vh;margin:0 auto;padding:10px 16px calc(18px + env(safe-area-inset-bottom));border:0;border-radius:18px 18px 0 0;background:#fff;color:#33101a;transform:translateY(100%);transition:transform .3s ease-out,overlay .3s allow-discrete,display .3s allow-discrete}
+#themes[open]{transform:none}
+#themes::backdrop{background:#0000;transition:background .3s,overlay .3s allow-discrete,display .3s allow-discrete}
+#themes[open]::backdrop{background:#0006}
+@starting-style{#themes[open]{transform:translateY(100%)}#themes[open]::backdrop{background:#0000}}
+#themes header{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+#themes h2{font:600 18px/1.4 "Noto Sans Bengali",system-ui,sans-serif}
+#closeThemes{width:44px;height:44px;margin-right:-10px;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer;display:grid;place-items:center}
+#closeThemes svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+#closeThemes:hover{background:#0001}
+#choices{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+#choices button{border:0;border-radius:10px;padding:5px 5px 7px;background:none;color:inherit;font:500 15px/1.4 "Noto Sans Bengali",system-ui,sans-serif;cursor:pointer}
+#choices svg{width:100%;aspect-ratio:3/2;border-radius:6px;overflow:hidden;margin-bottom:5px}
+#choices button:hover{background:#0000000d}
+#choices button[aria-pressed=true]{box-shadow:inset 0 0 0 2px #33101a;font-weight:700}
+#themes button:focus-visible{outline:3px solid #1463ff;outline-offset:1px}
+#cover{position:fixed;inset:0;z-index:20;background:var(--g,var(--deep));opacity:0;pointer-events:none;transition:opacity .3s}
+#cover.on{opacity:1;pointer-events:auto}
+.wait body{visibility:hidden}
+
+/* The extra themes: colors and drawings come from themes.js */
+#art{display:none}
+[data-look] body{background:var(--g);color:var(--ink)}
+[data-look] :is(#garland,#alpona){display:none}
+[data-look] .hero{background:var(--sky)}
+[data-look] #art{display:block;position:relative;width:100%;height:max(300px,calc(100svh - 370px));max-height:560px;flex:none}
+[data-look=bollywood] #art{overflow:visible}
+[data-look] .say{padding:clamp(24px,4vh,56px) 20px 16px;margin:auto;max-width:1180px;z-index:1}
+[data-look] :is(h1,h2){font-family:var(--title),"Noto Sans Bengali",serif;font-weight:var(--tw);font-stretch:var(--ts)}
+[data-look] h1{font-size:clamp(34px,4.5vw,58px);margin:2px 0 8px}
+[data-look] h1 .and{color:var(--hi)}
+[data-look] nav{background:var(--nav);color:var(--navi)}
+[data-look] nav a:hover{background:none;text-decoration:underline;text-underline-offset:4px}
+[data-look] .event{position:relative;padding-top:calc(clamp(44px,7vw,88px) + 16px)}
+[data-look] .event::before{content:"";position:absolute;inset:0 0 auto;height:24px;background:var(--edge) center top/auto 100% repeat-x}
+[data-look] .event svg{max-width:420px}
+[data-look] #count{background:var(--cb);color:var(--ci)}
+[data-look] #clock b{color:inherit}
+@media(min-width:900px){[data-look] h1 span{display:inline-block}[data-look] h1 .and{margin:0 .5em}}
+
+@media(max-width:640px){
+ #choices{grid-template-columns:repeat(3,minmax(0,1fr))}
+ [data-look] .event svg{max-width:290px}
+ .event>div{grid-template-columns:minmax(0,1fr)}
+ .event svg{order:-1;max-width:290px}
+ .say{padding-inline:52px}
+ #count{justify-content:space-between}#count p{font-size:15px}#count p span{font-size:14px}
+ #clock{gap:6px}#clock div{min-width:38px;font-size:12px}#clock b{font-size:26px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#cover,#themes,#themes::backdrop{transition:none}}
+</style>
+<script>
+// A saved theme is put on before the page shows, so the original doesn't flash first
+try{const h=location.hash.slice(1),t=/^(original|mughal|rickshaw|dhaka|jamdani|bollywood)$/.test(h)?h:localStorage.getItem('wedding-theme');if(t&&t!='original'){document.documentElement.classList.add('wait');setTimeout(()=>document.documentElement.classList.remove('wait'),2500)}}catch{}
+</script></head><body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
+
+<header class="hero">
+ <svg id="garland" aria-hidden="true"></svg>
+ <div class="say">
+  <p>দুই পরিবারের দোয়া ও ভালোবাসায়</p>
+  <h1><span>সাহিরা জাহান নওশিন</span><span class="and">ও</span><span>আসাদুজ্জামান পুলক</span></h1>
+  <p>শুরু করছেন জীবনের নতুন অধ্যায়<br>১৫ জানুয়ারি ২০২৭, শুক্রবার</p>
+ </div>
+ <svg id="alpona" viewBox="-500 -470 1000 470" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg>
+ <svg id="art" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+</header>
+
+<nav aria-label="অনুষ্ঠানসূচি">
+ <a href="#mehendi"><b>১২</b>মেহেদি</a><a href="#holud"><b>১৩</b>গায়ে হলুদ</a><a href="#wedding"><b>১৫</b>বিয়ে</a><a href="#reception"><b>১৬</b>বৌভাত</a>
+</nav>
+
+<main>
+<section class="event" id="mehendi"><div>
+ <svg id="pMehendi" viewBox="0 0 400 340" role="img" aria-label="মেহেদির টিউব দিয়ে আঁকা লতাপাতার নকশা"></svg>
+ <div><h2>মেহেদি</h2>
+ <p class="when">১২ জানুয়ারি, মঙ্গলবার সন্ধ্যা</p>
+ <p>হাতে মেহেদির সূক্ষ্ম নকশা এঁকে শুরু হবে বিয়ের আনন্দ-উৎসব।</p></div>
+</div></section>
+
+<section class="event" id="holud"><div>
+ <svg id="pHolud" viewBox="0 0 400 340" role="img" aria-label="গাঁদা ফুলের মাঝে মাটির পাত্রে হলুদ বাটা"></svg>
+ <div><h2>গায়ে হলুদ</h2>
+ <p class="when">১৩ জানুয়ারি, বুধবার সন্ধ্যা</p>
+ <p>আত্মীয়স্বজন ও বন্ধুরা মুখে হলুদ ছোঁয়াবেন, তারপর সবাই মিলে নাচ-গান।</p></div>
+</div></section>
+
+<section class="event" id="wedding"><div>
+ <svg id="pWedding" viewBox="0 0 400 340" role="img" aria-label="এক ওড়নার নিচে আয়নায় বর-কনের প্রথম দেখা"></svg>
+ <div><h2>বিয়ে</h2>
+ <p class="when">১৫ জানুয়ারি, শুক্রবার দুপুর</p>
+ <p>বাংলাদেশি মুসলিম রীতিতে এই দিনেই সম্পন্ন হবে বিয়ের মূল অনুষ্ঠান।</p></div>
+</div></section>
+
+<section class="event" id="reception"><div>
+ <svg id="pReception" viewBox="0 0 400 340" role="img" aria-label="লেহেঙ্গায় কনে ও স্যুটে বর"></svg>
+ <div><h2>বৌভাত</h2>
+ <p class="when">১৬ জানুয়ারি, শনিবার সন্ধ্যা</p>
+ <p>বরপক্ষের আয়োজনে সন্ধ্যার প্রীতি অনুষ্ঠান।</p></div>
+</div></section>
+</main>
+
+<footer><p>নওশিন ও পুলক, নতুন জীবন ভরে উঠুক ভালোবাসা, হাসি আর অফুরন্ত আনন্দে।<br>অনেক অনেক দোয়া ও শুভকামনা!</p><button type="button" id="openThemes" aria-haspopup="dialog" hidden>থিম বদলান</button></footer>
+
+<dialog id="themes" aria-labelledby="pickTitle"><header><h2 id="pickTitle">থিম বেছে নিন</h2><button type="button" id="closeThemes" aria-label="বন্ধ করুন"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4 16 16M16 4 4 16"/></svg></button></header><div id="choices"></div></dialog>
+<div id="cover" aria-hidden="true"></div>
+
+<aside id="count" aria-label="বিয়ের ক্ষণগণনা">
+ <p><strong id="label">শুভক্ষণের আর বাকি</strong><span id="sub">১৫ জানুয়ারি, <i>দুপুর ১:৩০</i></span></p>
+ <div id="clock" role="timer"><div><b id="d">–</b>দিন</div><div><b id="h">–</b>ঘণ্টা</div><div><b id="m">–</b>মিনিট</div><div><b id="s">–</b>সেকেন্ড</div></div>
+</aside>
+
+<script src="couples.js"></script>
+<script>
+{
+// The wedding moment. +06:00 is Dhaka time, where the wedding is held, so every visitor sees the same countdown.
+const WEDDING='2027-01-15T13:30:00+06:00', DAY_ENDS='2027-01-16T00:00:00+06:00';
+const $=i=>document.getElementById(i), at=Date.parse(WEDDING), end=Date.parse(DAY_ENDS);
+// Bengali numerals
+const bn=v=>String(v).replace(/\d/g,x=>'০১২৩৪৫৬৭৮৯'[x]);
+const tick=()=>{
+ const now=Date.now(), left=Math.max(0,Math.ceil((at-now)/1000));
+ if(left){
+  $('d').textContent=bn(Math.floor(left/86400));
+  $('h').textContent=bn(String(Math.floor(left/3600)%24).padStart(2,'0'));
+  $('m').textContent=bn(String(Math.floor(left/60)%60).padStart(2,'0'));
+  $('s').textContent=bn(String(left%60).padStart(2,'0'));
+  setTimeout(tick,1000-now%1000+5);
+ }else{
+  $('clock').hidden=true;$('count').style.justifyContent='center';$('count').style.textAlign='center';
+  $('label').textContent=now<end?'আজ বিয়ের দিন!':'বিয়ে সম্পন্ন হয়েছে';
+  $('sub').textContent='১৫ জানুয়ারি ২০২৭, শুক্রবার';
+  if(now<end)setTimeout(tick,60000);
+ }
+};
+tick();
+
+// Flowers and drawings
+const ring=(n,f)=>Array.from({length:n},(_,i)=>f(i*360/n,i)).join('');
+const bloom=(id,a,b,c)=>`<g id="${id}">${ring(12,r=>`<circle cx="0" cy="-15" r="6.5" fill="${a}" transform="rotate(${r})"/>`)}<circle r="15" fill="${a}"/>${ring(10,r=>`<circle cx="0" cy="-10" r="5" fill="${b}" transform="rotate(${r+15})"/>`)}<circle r="10" fill="${b}"/>${ring(6,r=>`<circle cx="0" cy="-4" r="3.6" fill="${c}" transform="rotate(${r})"/>`)}</g>`;
+$('defs').innerHTML=bloom('fy','#f59a00','#ffbf1f','#ffdc6b')+bloom('fo','#d95400','#f57a0a','#ffa53a')+bloom('fw','#f0dcc0','#fff6e6','#ffd873')+'<path id="leaf" d="M0 0C-16-14-16-40 0-58C16-40 16-14 0 0Z"/>';
+const f=(k,x,y,s=1)=>`<use href="#${k}" transform="translate(${x} ${y}) scale(${s})"/>`;
+const strand=(x,y,n,s)=>`<path d="M${x} ${y}v${n*30*s}" stroke="#5f8f3a" stroke-width="3"/>`+Array.from({length:n},(_,i)=>f(i==n-1?'fw':i%2?'fo':'fy',x,y+i*30*s,s)).join('');
+const swag=(x0,x1,y,dip,s)=>{const n=Math.max(4,Math.round((x1-x0)/(27*s)));return Array.from({length:n+1},(_,i)=>{const t=i/n;return f(i%2?'fo':'fy',x0+(x1-x0)*t,y+dip*4*t*(1-t),s)}).join('')};
+
+const drawGarland=()=>{
+ const w=$('garland').clientWidth,s=w<640?.72:1,n=w<640?2:w<1000?3:4,g=w/n;let o='';
+ for(let i=0;i<n;i++)o+=swag(i*g,(i+1)*g,8,w<640?46:62,s);
+ for(let i=1;i<n;i++)o+=strand(i*g,14,3,s*.9);
+ const e=w<640?18:34;
+ o+=strand(e,14,w<640?11:10,s)+strand(w-e,14,w<640?11:10,s);
+ if(w>820)o+=strand(e+48,30,6,s)+strand(w-e-48,30,6,s);
+ $('garland').innerHTML=o;
+};
+const ro=new ResizeObserver(drawGarland);ro.observe($('garland'));drawGarland();
+
+const P=(n,r,sx,sy,fill,off=0)=>ring(n,a=>`<use href="#leaf" fill="${fill}" transform="rotate(${a+off}) translate(0 ${-r}) scale(${sx} ${sy})"/>`);
+const dots=(n,r,q,fill,off=0)=>ring(n,a=>`<circle cy="${-r}" r="${q}" fill="${fill}" transform="rotate(${a+off})"/>`);
+const M='#fff6e6',R='#a5102b',G='#ffbf1f';
+$('alpona').innerHTML=`<circle r="452" fill="#8d0b25"/>${dots(72,436,5,M)}
+${P(36,342,1.5,1.35,M)}${P(36,352,.8,.95,R)}${dots(36,408,6,G,5)}
+<circle r="334" fill="none" stroke="${M}" stroke-width="7"/><circle r="318" fill="none" stroke="${G}" stroke-width="3"/>
+${P(18,214,2.3,1.62,M)}${P(18,226,1.45,1.2,R)}${P(18,234,.7,.8,G)}${dots(18,296,8,M,10)}
+<circle r="204" fill="${M}"/><circle r="190" fill="${R}"/>${P(16,112,1.7,1.2,G)}${P(16,120,.8,.85,R)}
+<circle r="106" fill="${M}"/><circle r="94" fill="#8d0b25"/>${P(12,20,1.05,1.1,M)}<circle r="26" fill="${G}"/>`;
+
+// Mehendi: a cone and the vine it has drawn
+const L=(x,y,r,s,c)=>`<use href="#leaf" fill="${c}" transform="translate(${x} ${y}) rotate(${r}) scale(${s})"/>`;
+$('pMehendi').innerHTML=`<path d="M34 300C90 330 150 290 140 230C132 180 70 190 82 232C92 262 160 250 186 206" fill="none" stroke="#c9e29a" stroke-width="6" stroke-linecap="round"/>
+${[[48,304,-60,.7],[86,308,-10,.75],[84,308,160,.45],[122,287,50,.8],[140,250,75,.75],[136,210,40,.8],[112,194,-8,.85],[84,212,-60,.8],[80,240,-110,.7],[160,238,150,.65],[150,244,-20,.6]].map(a=>L(...a,'#9cc96b')).join('')}
+<g transform="translate(188 202) rotate(48)"><path d="M0 0L-46-196Q0-222 46-196Z" fill="#e23b4e"/><path d="M0 0L14-209Q32-206 46-196Z" fill="#b01c37"/><path d="M-32-136L-37-158Q0-176 37-158L32-136Q0-152-32-136Z" fill="#ffbf1f"/><path d="M-46-196Q0-222 46-196L30-240Q0-226-30-240Z" fill="#ff7583"/><path d="M0 0L-7-30H7Z" fill="#5b2a12"/></g>
+${f('fy',300,284,1.7)}${f('fo',352,262,1.3)}${f('fw',342,308,1)}`;
+
+// Holud: clay bowl of turmeric
+$('pHolud').innerHTML=`<ellipse cx="200" cy="300" rx="176" ry="24" fill="#e59a00"/>
+<path d="M62 158C66 250 130 300 200 300S334 250 338 158Z" fill="#b8431c"/><path d="M230 298C300 286 334 240 338 158H286C288 226 268 276 230 298Z" fill="#8d2c12"/>
+<path d="M82 214Q200 268 318 214" fill="none" stroke="#fff6e6" stroke-width="5" stroke-dasharray="1 15" stroke-linecap="round"/>
+<ellipse cx="200" cy="158" rx="146" ry="40" fill="#d65a2b"/><ellipse cx="200" cy="158" rx="128" ry="31" fill="#7c260f"/>
+<path d="M76 160C100 118 150 128 172 104C196 80 226 98 238 116C262 128 306 124 324 160C300 196 100 196 76 160Z" fill="#ffd21f"/><path d="M238 116C262 128 306 124 324 160C312 178 262 188 214 187C262 174 262 142 238 116Z" fill="#f0a800"/><path d="M130 148C156 146 176 132 188 118" fill="none" stroke="#ffeb85" stroke-width="8" stroke-linecap="round"/>
+${L(60,300,-70,1,'#2f7a3f')}${L(338,300,70,1,'#2f7a3f')}${f('fo',62,290,1.9)}${f('fw',112,308,1.2)}${f('fo',340,288,2)}${f('fw',290,310,1.25)}`;
+
+// Wedding and reception: the bride and groom, drawn in couples.js
+if(typeof COUPLES!='undefined'){
+ $('pWedding').innerHTML=COUPLES.scenes.wedMirror();
+ $('pReception').innerHTML=COUPLES.scenes.recStand(COUPLES.WINE);
+}
+}
+</script>
+<script src="themes.js"></script></body></html>
